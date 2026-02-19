@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>No Pizza For You</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #E6D6FF; /* pastel purple */
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    h1 {
+      position: absolute;
+      color: black;
+      font-size: 4rem;
+      text-align: center;
+      z-index: 2;
+      letter-spacing: 2px;
+    }
+
+    .pizza {
+      position: absolute;
+      font-size: 40px;
+      animation: float linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(110vh) rotate(0deg);
+      }
+      to {
+        transform: translateY(-10vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>no pizza for you lil bro</h1>
+
+  <script>
+    const pizzaCount = 20;
+
+    for (let i = 0; i < pizzaCount; i++) {
+      const pizza = document.createElement("div");
+      pizza.classList.add("pizza");
+      pizza.innerText = "🍕";
+
+      // random horizontal position
+      pizza.style.left = Math.random() * 100 + "vw";
+
+      // random animation duration
+      pizza.style.animationDuration = (5 + Math.random() * 10) + "s";
+
+      // random size
+      pizza.style.fontSize = (30 + Math.random() * 30) + "px";
+
+      document.body.appendChild(pizza);
+    }
+  </script>
+
+</body>
+</html>
